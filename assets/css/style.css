@@ -1,0 +1,190 @@
+/* ========================================================
+   PAGADIAN TOURISM - style.css v5.0
+   Navy Blue Premium Design
+   ======================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap');
+
+:root {
+    /* Navy Premium Palette */
+    --navy: #0b1426;
+    --navy-light: #1e3a5f;
+    --royal: #2563eb;
+    --sky: #60a5fa;
+    --gold: #f59e0b;
+    --light: #d0d8e8;
+
+    --text-primary: #e2e8f0;
+    --text-secondary: #94a3b8;
+
+    /* Layout */
+    --section-spacing: 100px;
+
+    /* Effects */
+    --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.04);
+    --shadow-card: 0 8px 30px rgba(0, 0, 0, 0.06);
+    --transition-smooth: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* ── GLOBAL RESETS ──────────────────────────────────────── */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text-primary);
+    background-color: var(--navy);
+    line-height: 1.7;
+    overflow-x: hidden;
+    margin: 0;
+    padding-top: 0;
+}
+
+::selection {
+    background: var(--royal);
+    color: white;
+}
+
+/* ── TYPOGRAPHY ──────────────────────────────────────── */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    color: #e2e8f0;
+    line-height: 1.2;
+}
+
+/* ── SCROLL PROGRESS BAR ─────────────────────────────── */
+#scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--royal), var(--sky));
+    z-index: 9999;
+    transition: width 0.1s linear;
+    border-radius: 0 2px 2px 0;
+}
+
+/* ── NAVBAR ──────────────────────────────────────────── */
+.navbar {
+    transition: var(--transition-smooth);
+    background: transparent;
+}
+
+.nav-link-item {
+    position: relative;
+    transition: var(--transition-smooth);
+}
+
+.nav-link-item:hover {
+    transform: translateY(-2px);
+    color: var(--gold) !important;
+}
+
+.nav-link-item::after {
+    content: '';
+    position: absolute;
+    bottom: 5px;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: var(--gold);
+    transition: var(--transition-smooth);
+    transform: translateX(-50%);
+    border-radius: 2px;
+}
+
+.nav-link-item:hover::after,
+.nav-link-item.active::after {
+    width: 20px;
+}
+
+.nav-link-item.active {
+    color: white !important;
+}
+
+/* ── CURSOR GLOW on cards ────────────────────────────── */
+.card-glow {
+    position: relative;
+    overflow: hidden;
+}
+
+.card-glow::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(37, 99, 235, 0.06), transparent 40%);
+    z-index: 0;
+    opacity: 0;
+    transition: opacity 0.5s;
+}
+
+.card-glow:hover::before {
+    opacity: 1;
+}
+
+/* ── CUSTOM ANIMATIONS ──────────────────────────────── */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+.animate-float {
+    animation: float 6s ease-in-out infinite;
+}
+
+/* ── COUNTER ANIMATION ──────────────────────────────── */
+.counter-value {
+    font-variant-numeric: tabular-nums;
+}
+
+/* ── RESPONSIVE ──────────────────────────────────────── */
+@media (max-width: 768px) {
+    body {
+        padding-bottom: 65px;
+    }
+}
+
+/* ── LEGACY / ADMIN ──────────────────────────────────── */
+.text-gradient {
+    background: linear-gradient(135deg, var(--royal), var(--sky));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+}
